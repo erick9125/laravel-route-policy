@@ -1,0 +1,65 @@
+{
+    "name": "erickmorales/laravel-route-policy",
+    "description": "Declarative resource-level authorization for Laravel with ownership, tenant context, roles, scopes, and extensible policy evaluation.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "php",
+        "authorization",
+        "security",
+        "rbac",
+        "abac",
+        "access-control",
+        "multi-tenant",
+        "policies",
+        "gates",
+        "api-security",
+        "developer-tools"
+    ],
+    "homepage": "https://github.com/erick9125/laravel-route-policy",
+    "support": {
+        "issues": "https://github.com/erick9125/laravel-route-policy/issues",
+        "source": "https://github.com/erick9125/laravel-route-policy"
+    },
+    "authors": [
+        {
+            "name": "Erick Morales",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^9.0|^10.0",
+        "pestphp/pest": "^3.0",
+        "pestphp/pest-plugin-laravel": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ErickMorales\\LaravelRoutePolicy\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ErickMorales\\LaravelRoutePolicy\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=512M",
+        "format": "vendor/bin/pint",
+        "format:test": "vendor/bin/pint --test"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

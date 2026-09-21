@@ -1,0 +1,59 @@
+# Dependencies
+/vendor/
+/node_modules/
+composer.phar
+
+# Lock file (library package; apps should commit their own lock)
+composer.lock
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+auth.json
+.phpunit.result.cache
+
+# Test and analysis caches
+/.phpunit.cache/
+/.phpstan.cache/
+/.psalm.cache/
+/.infection/
+.php-cs-fixer.cache
+.phpcs-cache
+
+# Coverage and reports
+/coverage/
+/build/
+/reports/
+clover.xml
+coverage.xml
+coverage.html
+.phpunit.coverage
+
+# IDE and editors
+/.idea/
+/.vscode/
+/.fleet/
+/.nova/
+/*.swp
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+.classpath
+
+# OS files
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+*.cache
+/tmp/
+/temp/

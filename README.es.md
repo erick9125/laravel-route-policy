@@ -15,6 +15,21 @@ autenticado puede hacer una acción sobre un recurso.
 
 La referencia completa está en [README.md](README.md).
 
+## Instalación
+
+```bash
+composer require ericklabs/laravel-route-policy
+```
+
+Requiere PHP 8.2 o superior. El núcleo no tiene dependencias en runtime, así
+que funciona en cualquier proyecto PHP además de Laravel. Todavía no hay
+service provider, archivo de configuración ni migraciones que publicar: las
+clases se usan directamente (ver el ejemplo en [README.md](README.md#current-core)).
+
+Mientras el paquete esté en `0.x`, una versión menor puede traer cambios
+incompatibles. La restricción `^0.1` que agrega Composer por defecto ya te
+mantiene en `0.1.x`.
+
 ## Evaluación actual
 
 ```

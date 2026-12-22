@@ -28,6 +28,17 @@ final readonly class RoutePolicy
     }
 
     /**
+     * Rebuilds a policy exported with var_export(), e.g. by `php artisan route:cache`.
+     * Goes through the constructor so cached values are validated again.
+     *
+     * @param  array<string, mixed>  $properties
+     */
+    public static function __set_state(array $properties): self
+    {
+        return new self(...$properties);
+    }
+
+    /**
      * @param  array<mixed>  $values
      */
     private static function assertStringList(array $values, string $field): void

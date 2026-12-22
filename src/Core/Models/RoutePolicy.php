@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace ErickMorales\LaravelRoutePolicy\Core\Models;
+namespace ErickLabs\LaravelRoutePolicy\Core\Models;
 
-use ErickMorales\LaravelRoutePolicy\Exceptions\InvalidPolicyConfiguration;
+use ErickLabs\LaravelRoutePolicy\Exceptions\InvalidPolicyConfiguration;
 
 final readonly class RoutePolicy
 {
@@ -22,6 +22,8 @@ final readonly class RoutePolicy
         public bool $ownership = false,
         public array $handlers = [],
     ) {
+        self::assertOptionalString($this->resource, 'resource');
+        self::assertOptionalString($this->action, 'action');
         self::assertStringList($this->roles, 'roles');
         self::assertStringList($this->scopes, 'scopes');
         self::assertStringList($this->handlers, 'handlers');
@@ -38,17 +40,31 @@ final readonly class RoutePolicy
         return new self(...$properties);
     }
 
+    private static function assertOptionalString(?string $value, string $field): void
+    {
+        if ($value !== null && ! self::isTrimmedNonEmpty($value)) {
+            throw new InvalidPolicyConfiguration(
+                "Route policy {$field} must be null or a non-empty string without surrounding whitespace."
+            );
+        }
+    }
+
     /**
      * @param  array<mixed>  $values
      */
     private static function assertStringList(array $values, string $field): void
     {
         foreach ($values as $value) {
-            if (! is_string($value) || $value === '') {
+            if (! is_string($value) || ! self::isTrimmedNonEmpty($value)) {
                 throw new InvalidPolicyConfiguration(
-                    "Route policy {$field} must be a list of non-empty strings."
+                    "Route policy {$field} must be a list of non-empty strings without surrounding whitespace."
                 );
             }
         }
+    }
+
+    private static function isTrimmedNonEmpty(string $value): bool
+    {
+        return $value !== '' && trim($value) === $value;
     }
 }

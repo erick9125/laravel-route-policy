@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use ErickMorales\LaravelRoutePolicy\Core\Evaluation\RoleEvaluator;
-use ErickMorales\LaravelRoutePolicy\Core\Models\Principal;
+use ErickLabs\LaravelRoutePolicy\Core\Evaluation\RoleEvaluator;
+use ErickLabs\LaravelRoutePolicy\Core\Models\Principal;
 
 function roleEvaluator(): RoleEvaluator
 {

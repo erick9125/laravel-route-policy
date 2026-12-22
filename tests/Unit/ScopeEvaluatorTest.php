@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use ErickMorales\LaravelRoutePolicy\Core\Evaluation\ScopeEvaluator;
-use ErickMorales\LaravelRoutePolicy\Core\Models\Principal;
+use ErickLabs\LaravelRoutePolicy\Core\Evaluation\ScopeEvaluator;
+use ErickLabs\LaravelRoutePolicy\Core\Models\Principal;
 
 function scopeEvaluator(): ScopeEvaluator
 {

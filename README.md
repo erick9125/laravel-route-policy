@@ -7,13 +7,13 @@ control using roles, scopes, ownership, tenant boundaries, resource
 context, and extensible policies while keeping authorization logic
 out of controllers.
 
-**Status:** the core claims evaluator (principal, roles, scopes) is in
-progress on `feat/core-policy-evaluator`. Laravel middleware, attributes,
-ownership, and tenant isolation land in later PRs.
+**Status:** `0.1.0` ships the framework-agnostic core only (principal,
+roles, scopes). Laravel middleware, attributes, ownership, and tenant
+isolation are on the roadmap; the API may change before `1.0`.
 
 |         |                                                |
 | ------- | ---------------------------------------------- |
-| Package | `erickmorales/laravel-route-policy`            |
+| Package | `ericklabs/laravel-route-policy`            |
 | Runtime | PHP 8.2+, Laravel 11+ (integration upcoming)   |
 | License | MIT                                            |
 
@@ -82,10 +82,10 @@ attributes are intentionally out of this slice. Declaring those requirements
 fails closed with `PolicyEvaluationException` instead of allowing the request.
 
 ```php
-use ErickMorales\LaravelRoutePolicy\Core\Evaluation\PolicyEvaluator;
-use ErickMorales\LaravelRoutePolicy\Core\Models\AuthorizationContext;
-use ErickMorales\LaravelRoutePolicy\Core\Models\Principal;
-use ErickMorales\LaravelRoutePolicy\Core\Models\RoutePolicy;
+use ErickLabs\LaravelRoutePolicy\Core\Evaluation\PolicyEvaluator;
+use ErickLabs\LaravelRoutePolicy\Core\Models\AuthorizationContext;
+use ErickLabs\LaravelRoutePolicy\Core\Models\Principal;
+use ErickLabs\LaravelRoutePolicy\Core\Models\RoutePolicy;
 
 $principal = new Principal(
     id: 1,
@@ -109,7 +109,15 @@ if (! $result->allowed) {
 ```
 
 Roles use ANY semantics. Scopes use ALL semantics. Evaluation stops at the
-first violation. A missing principal is `unauthenticated`, never an allow.
+first violation. A missing principal, or one with a blank id, is
+`unauthenticated`, never an allow.
+
+When both the policy and the context set `resource`/`resourceType` or
+`action`, they must match; a mismatch throws `PolicyEvaluationException`.
+
+`RoutePolicy` is a readonly value object that supports `var_export()`, so it
+can be stored on routes (for example as a route default) and survives
+`php artisan route:cache`.
 
 ---
 
@@ -138,7 +146,11 @@ resource a second time.
 ## Failure behavior
 
 - Missing principal, role, or scope → deny
-- Invalid policy configuration → error, never allow
+- Invalid policy configuration (`InvalidPolicyConfiguration`) or invalid
+  principal claims (`InvalidPrincipal`) → error, never allow
+- Policy/context resource or action mismatch, or a requirement this release
+  does not evaluate yet (tenant, ownership, handlers) →
+  `PolicyEvaluationException`, never allow
 - Infrastructure failures must remain errors (for example HTTP 500), not
   ordinary deny decisions
 - Public HTTP responses must not leak tenant, owner, or principal details

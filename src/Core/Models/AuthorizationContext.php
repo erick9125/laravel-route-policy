@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ErickMorales\LaravelRoutePolicy\Core\Models;
+namespace ErickLabs\LaravelRoutePolicy\Core\Models;
 
 final readonly class AuthorizationContext
 {

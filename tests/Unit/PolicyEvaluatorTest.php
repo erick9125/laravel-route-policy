@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use ErickMorales\LaravelRoutePolicy\Core\Evaluation\PolicyEvaluator;
-use ErickMorales\LaravelRoutePolicy\Core\Models\AuthorizationContext;
-use ErickMorales\LaravelRoutePolicy\Core\Models\AuthorizationResult;
-use ErickMorales\LaravelRoutePolicy\Core\Models\Principal;
-use ErickMorales\LaravelRoutePolicy\Core\Models\RoutePolicy;
-use ErickMorales\LaravelRoutePolicy\Core\Models\ViolationCode;
-use ErickMorales\LaravelRoutePolicy\Exceptions\InvalidPolicyConfiguration;
-use ErickMorales\LaravelRoutePolicy\Exceptions\PolicyEvaluationException;
+use ErickLabs\LaravelRoutePolicy\Core\Evaluation\PolicyEvaluator;
+use ErickLabs\LaravelRoutePolicy\Core\Models\AuthorizationContext;
+use ErickLabs\LaravelRoutePolicy\Core\Models\AuthorizationResult;
+use ErickLabs\LaravelRoutePolicy\Core\Models\Principal;
+use ErickLabs\LaravelRoutePolicy\Core\Models\RoutePolicy;
+use ErickLabs\LaravelRoutePolicy\Core\Models\ViolationCode;
+use ErickLabs\LaravelRoutePolicy\Exceptions\InvalidPolicyConfiguration;
+use ErickLabs\LaravelRoutePolicy\Exceptions\PolicyEvaluationException;
 
 function evaluator(): PolicyEvaluator
 {
@@ -128,3 +128,49 @@ it('rejects a policy with a blank required role', function (): void {
 it('rejects a policy with a non-string required scope', function (): void {
     new RoutePolicy(scopes: [1]);
 })->throws(InvalidPolicyConfiguration::class);
+
+it('denies a principal whose id is only whitespace', function (): void {
+    $result = evaluator()->evaluate(
+        new RoutePolicy,
+        authorizationContext(new Principal(id: '   ')),
+    );
+
+    expect($result->violations)->toBe([ViolationCode::Unauthenticated]);
+});
+
+it('fails closed when the policy resource does not match the context', function (): void {
+    evaluator()->evaluate(
+        new RoutePolicy(resource: 'invoice'),
+        new AuthorizationContext(principal: new Principal(id: 1), resourceType: 'user'),
+    );
+})->throws(PolicyEvaluationException::class);
+
+it('fails closed when the policy action does not match the context', function (): void {
+    evaluator()->evaluate(
+        new RoutePolicy(resource: 'invoice', action: 'read'),
+        new AuthorizationContext(principal: new Principal(id: 1), resourceType: 'invoice', action: 'delete'),
+    );
+})->throws(PolicyEvaluationException::class);
+
+it('evaluates when the policy resource and action match the context', function (): void {
+    $result = evaluator()->evaluate(
+        new RoutePolicy(resource: 'invoice', action: 'read'),
+        new AuthorizationContext(principal: new Principal(id: 1), resourceType: 'invoice', action: 'read'),
+    );
+
+    expect($result->allowed)->toBeTrue();
+});
+
+it('does not compare resource or action when either side is missing', function (): void {
+    $declaredOnly = evaluator()->evaluate(
+        new RoutePolicy(resource: 'invoice', action: 'read'),
+        new AuthorizationContext(principal: new Principal(id: 1)),
+    );
+    $contextOnly = evaluator()->evaluate(
+        new RoutePolicy,
+        new AuthorizationContext(principal: new Principal(id: 1), resourceType: 'user', action: 'delete'),
+    );
+
+    expect($declaredOnly->allowed)->toBeTrue()
+        ->and($contextOnly->allowed)->toBeTrue();
+});

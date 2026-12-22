@@ -6,9 +6,9 @@ Laravel Route Policy ayuda a aplicar control de acceso consistente con roles,
 scopes, ownership, límites de tenant, contexto del recurso y políticas
 extensibles, sin dejar la autorización dispersa en los controllers.
 
-**Estado:** el evaluador de claims (principal, roles, scopes) está en
-`feat/core-policy-evaluator`. Middleware, attributes, ownership y aislamiento
-de tenant llegan en PRs posteriores.
+**Estado:** `0.1.0` incluye solo el núcleo agnóstico al framework
+(principal, roles, scopes). Middleware, attributes, ownership y aislamiento de
+tenant están en el roadmap; la API puede cambiar antes de `1.0`.
 
 Este paquete **no autentica usuarios**. Responde si un principal ya
 autenticado puede hacer una acción sobre un recurso.
@@ -25,6 +25,8 @@ principal
 
 Un principal ausente se niega. Una configuración inválida o un requisito de
 recurso todavía no implementado falla cerrado: nunca se convierte en allow.
+Si la política y el contexto declaran `resource`/`action` distintos, también
+falla cerrado. `RoutePolicy` es compatible con `php artisan route:cache`.
 
 ## Instalación de desarrollo
 

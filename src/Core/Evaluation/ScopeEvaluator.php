@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace ErickMorales\LaravelRoutePolicy\Core\Evaluation;
+namespace ErickLabs\LaravelRoutePolicy\Core\Evaluation;
 
-use ErickMorales\LaravelRoutePolicy\Core\Models\Principal;
+use ErickLabs\LaravelRoutePolicy\Core\Models\Principal;
 
 final class ScopeEvaluator
 {

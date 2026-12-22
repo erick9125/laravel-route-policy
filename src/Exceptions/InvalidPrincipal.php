@@ -1,0 +1,9 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ErickLabs\LaravelRoutePolicy\Exceptions;
+
+use InvalidArgumentException;
+
+final class InvalidPrincipal extends InvalidArgumentException {}

@@ -1,6 +1,6 @@
 {
-    "name": "erickmorales/laravel-route-policy",
-    "description": "Declarative resource-level authorization for Laravel with ownership, tenant context, roles, scopes, and extensible policy evaluation.",
+    "name": "ericklabs/laravel-route-policy",
+    "description": "Framework-agnostic route authorization core (roles and scopes) for Laravel apps; tenant isolation, ownership, and Laravel middleware are on the roadmap.",
     "type": "library",
     "license": "MIT",
     "keywords": [
@@ -24,7 +24,7 @@
     },
     "authors": [
         {
-            "name": "Erick Morales",
+            "name": "ErickLabs",
             "role": "Developer"
         }
     ],
@@ -40,12 +40,12 @@
     },
     "autoload": {
         "psr-4": {
-            "ErickMorales\\LaravelRoutePolicy\\": "src/"
+            "ErickLabs\\LaravelRoutePolicy\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "ErickMorales\\LaravelRoutePolicy\\Tests\\": "tests/"
+            "ErickLabs\\LaravelRoutePolicy\\Tests\\": "tests/"
         }
     },
     "scripts": {

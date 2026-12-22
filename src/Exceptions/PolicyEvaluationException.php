@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ErickMorales\LaravelRoutePolicy\Exceptions;
+namespace ErickLabs\LaravelRoutePolicy\Exceptions;
 
 use RuntimeException;
 

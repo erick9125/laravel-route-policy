@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace ErickMorales\LaravelRoutePolicy\Core\Evaluation;
+namespace ErickLabs\LaravelRoutePolicy\Core\Evaluation;
 
-use ErickMorales\LaravelRoutePolicy\Core\Models\AuthorizationContext;
-use ErickMorales\LaravelRoutePolicy\Core\Models\AuthorizationResult;
-use ErickMorales\LaravelRoutePolicy\Core\Models\Principal;
-use ErickMorales\LaravelRoutePolicy\Core\Models\RoutePolicy;
-use ErickMorales\LaravelRoutePolicy\Core\Models\ViolationCode;
-use ErickMorales\LaravelRoutePolicy\Exceptions\PolicyEvaluationException;
+use ErickLabs\LaravelRoutePolicy\Core\Models\AuthorizationContext;
+use ErickLabs\LaravelRoutePolicy\Core\Models\AuthorizationResult;
+use ErickLabs\LaravelRoutePolicy\Core\Models\Principal;
+use ErickLabs\LaravelRoutePolicy\Core\Models\RoutePolicy;
+use ErickLabs\LaravelRoutePolicy\Core\Models\ViolationCode;
+use ErickLabs\LaravelRoutePolicy\Exceptions\PolicyEvaluationException;
 
 final class PolicyEvaluator
 {
@@ -21,6 +21,7 @@ final class PolicyEvaluator
     public function evaluate(RoutePolicy $policy, AuthorizationContext $context): AuthorizationResult
     {
         $this->assertClaimsOnly($policy);
+        $this->assertMatchesContext($policy, $context);
 
         $principal = $this->usablePrincipal($context->principal);
 
@@ -48,13 +49,28 @@ final class PolicyEvaluator
         }
     }
 
+    private function assertMatchesContext(RoutePolicy $policy, AuthorizationContext $context): void
+    {
+        if ($this->differs($policy->resource, $context->resourceType)
+            || $this->differs($policy->action, $context->action)) {
+            throw new PolicyEvaluationException(
+                'The route policy resource or action does not match the authorization context.'
+            );
+        }
+    }
+
+    private function differs(?string $declared, ?string $actual): bool
+    {
+        return $declared !== null && $actual !== null && $declared !== $actual;
+    }
+
     private function usablePrincipal(?Principal $principal): ?Principal
     {
         if ($principal === null) {
             return null;
         }
 
-        if (is_string($principal->id) && $principal->id === '') {
+        if (is_string($principal->id) && trim($principal->id) === '') {
             return null;
         }
 

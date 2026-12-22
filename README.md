@@ -13,11 +13,27 @@ isolation are on the roadmap; the API may change before `1.0`.
 
 |         |                                                |
 | ------- | ---------------------------------------------- |
-| Package | `ericklabs/laravel-route-policy`            |
+| Package | `ericklabs/laravel-route-policy`               |
 | Runtime | PHP 8.2+, Laravel 11+ (integration upcoming)   |
 | License | MIT                                            |
 
 A Spanish-language summary is available in [README.es.md](README.es.md); this file is the full reference.
+
+---
+
+## Installation
+
+```bash
+composer require ericklabs/laravel-route-policy
+```
+
+Requires PHP 8.2 or newer. The core has no runtime dependencies, so it works
+in any PHP project as well as in Laravel. There is no service provider,
+config file, or migration to publish yet: use the classes directly, as shown
+in [Current core](#current-core).
+
+While the package is `0.x`, minor releases may include breaking changes.
+Composer's default `^0.1` constraint already keeps you on `0.1.x`.
 
 ---
 
